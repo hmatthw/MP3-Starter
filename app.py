@@ -46,7 +46,9 @@ songs = ["perfect.mp3", "treat.mp3"]
 song_index = 0
 pygame.mixer.music.load(songs[song_index])
 #song pictures
-perfectcover = pygame.image.load('perfectcover.jpg')
+perfectcover = pygame.transform.smoothscale(
+    pygame.image.load('perfectcover.jpg').convert_alpha(), (250,250)
+)
 treatcover = pygame.image.load('treatcover.jpg')
 
 #makes the size of the images
@@ -59,7 +61,6 @@ play_icon = pygame.transform.smoothscale(
 forward_icon = pygame.transform.smoothscale(
     pygame.image.load("fowards.png").convert_alpha(), (35, 35)
 )
-
 
 
 pygame.display.flip()
@@ -91,7 +92,11 @@ while running:
             if play.collidepoint(mouse):
                 if not playing:
                     pygame.mixer.music.play(song_index)
+                    screen.fill(color)
                     screen.blit(perfectcover, perfectcover.get_rect(center=(500,275)))
+                    text1 = font1.render('Perfect by Ed Sheeran', True, (0, 0, 0))
+                    text_rect1 = text1.get_rect(center=(500, 425))
+                    screen.blit(text1, text_rect1)
                     playing = True
                     paused = False
                 elif paused:
