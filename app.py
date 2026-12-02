@@ -5,12 +5,10 @@ from pygame import mixer
 pygame.init()
 mixer.init()
 
-
 screen = pygame.display.set_mode((1000, 750))
 height = screen.get_height()
 width = screen.get_width()
 timer = pygame.time.Clock()
-
 
 pygame.display.set_caption("Free Spotify")
 icon = pygame.image.load('ishowspeed.jpg')
@@ -20,36 +18,19 @@ WHITE = (255, 255, 255)
 color_dark = (100,100,100)
 RED = (255, 0, 0)
 GREEN = (0, 255, 0)
-
 #base background
 color = 'grey'
 screen.fill(color)
-
-
 #default when no song is being played
 nomusic = pygame.transform.smoothscale(
     pygame.image.load('no music loaded icon.jpg').convert_alpha(), (250,250)
 )
 screen.blit(nomusic, nomusic.get_rect(center=(500,275)))
+
 font1 = pygame.font.SysFont('arial', 20)
 text1 = font1.render('No Song Playing', True, (0, 0, 0))
 text_rect = text1.get_rect(center=(500, 425))
 screen.blit(text1, text_rect)
-
-# button pictures
-backpng = pygame.image.load('backwards.png')
-fowardpng = pygame.image.load('fowards.png')
-playpng = pygame.image.load('play.jpg')
-
-#songs
-songs = ["perfect.mp3", "treat.mp3"]
-song_index = 0
-pygame.mixer.music.load(songs[song_index])
-#song pictures
-perfectcover = pygame.transform.smoothscale(
-    pygame.image.load('perfectcover.jpg').convert_alpha(), (250,250)
-)
-treatcover = pygame.image.load('treatcover.jpg')
 
 #makes the size of the images
 back_icon = pygame.transform.smoothscale(
@@ -62,6 +43,35 @@ forward_icon = pygame.transform.smoothscale(
     pygame.image.load("fowards.png").convert_alpha(), (35, 35)
 )
 
+#songs and song pictures
+songs = [
+    {
+        "file": "perfect.mp3",
+        "cover": pygame.transform.smoothscale(
+            pygame.image.load("perfectcover.jpg").convert_alpha(), (250, 250)
+        ),
+        "title": "Perfect by Ed Sheeran",
+    },
+    {
+        "file": "treat.mp3",
+        "cover": pygame.transform.smoothscale(
+            pygame.image.load("treatcover.jpg").convert_alpha(), (250, 250)
+        ),
+        "title": "Treat You Better",
+    },
+]
+
+song_index = 0
+pygame.mixer.music.load(songs[song_index]["file"])
+
+def show_song():
+    screen.fill(color)
+
+    cover = songs[song_index]["cover"]
+    screen.blit(cover, cover.get_rect(center=(500, 275)))
+
+    title = font1.render(songs[song_index]["title"], True, (0, 0, 0))
+    screen.blit(title, title.get_rect(center=(500, 425)))
 
 pygame.display.flip()
 
@@ -91,12 +101,9 @@ while running:
         if event.type == pygame.MOUSEBUTTONDOWN:
             if play.collidepoint(mouse):
                 if not playing:
-                    pygame.mixer.music.play(song_index)
-                    screen.fill(color)
-                    screen.blit(perfectcover, perfectcover.get_rect(center=(500,275)))
-                    text1 = font1.render('Perfect by Ed Sheeran', True, (0, 0, 0))
-                    text_rect1 = text1.get_rect(center=(500, 425))
-                    screen.blit(text1, text_rect1)
+                    pygame.mixer.music.load(songs[song_index]['file'])
+                    pygame.mixer.music.play()
+                    show_song()
                     playing = True
                     paused = False
                 elif paused:
@@ -105,6 +112,7 @@ while running:
                 else: 
                     pygame.mixer.music.pause()
                     paused = True
+            
 
         #back button function
         if back.collidepoint(mouse):
@@ -115,6 +123,14 @@ while running:
         if forward.collidepoint(mouse):
             pygame.draw.rect(screen,(189,188,188), forward)
             screen.blit(forward_icon, forward_icon.get_rect(center=forward.center))
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if forward.collidepoint(mouse):
+                    song_index = (song_index + 1) % len(songs)
+                    pygame.mixer.music.load(songs[song_index]['file'])
+                    pygame.mixer.music.play()
+                    show_song()
+                    playing = True
+                    paused = False
 
 
         pygame.display.flip()
