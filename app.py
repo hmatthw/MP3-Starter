@@ -8,7 +8,6 @@ mixer.init()
 screen = pygame.display.set_mode((1000, 750))
 height = screen.get_height()
 width = screen.get_width()
-timer = pygame.time.Clock()
 
 pygame.display.set_caption("Free Spotify")
 icon = pygame.image.load('ishowspeed.jpg')
@@ -16,8 +15,6 @@ pygame.display.set_icon(icon)
 
 WHITE = (255, 255, 255)
 color_dark = (100,100,100)
-RED = (255, 0, 0)
-GREEN = (0, 255, 0)
 #base background
 color = 'grey'
 screen.fill(color)
