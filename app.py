@@ -118,6 +118,14 @@ while running:
         if back.collidepoint(mouse):
             pygame.draw.rect(screen,(189,188,188), back)
             screen.blit(back_icon, back_icon.get_rect(center=back.center))
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if back.collidepoint(mouse):
+                song_index = (song_index - 1) % len(songs)
+                pygame.mixer.music.load(songs[song_index]["file"])
+                pygame.mixer.music.play()
+                show_song()
+                playing = True
+                paused = False   
 
         #forward button function
         if forward.collidepoint(mouse):
