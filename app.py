@@ -50,7 +50,7 @@ songs = [
         "cover": pygame.transform.smoothscale(
             pygame.image.load("perfectcover.jpg").convert_alpha(), (250, 250)
         ),
-        "title": "Perfect by Ed Sheeran",
+        "title": "Perfect",
     },
     {
         "file": "treat.mp3",
@@ -59,11 +59,19 @@ songs = [
         ),
         "title": "Treat You Better",
     },
+    {
+        "file": "beauty.mp3",
+        "cover": pygame.transform.smoothscale(
+            pygame.image.load("beautycover.jpg").convert_alpha(), (250, 250)
+        ),
+        "title": "Beauty And A Beat"
+    }
 ]
 
 song_index = 0
 pygame.mixer.music.load(songs[song_index]["file"])
 
+#displays the song name and cover
 def show_song():
     screen.fill(color)
 
